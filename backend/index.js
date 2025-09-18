@@ -1,0 +1,34 @@
+const express = require("express");
+const mongoose = require("mongoose");
+const cookierParser = require("cookie-parser");
+const cors = require("cors");
+const authRouter = require("./routes/auth/authRoutes");
+
+mongoose
+  .connect("mongodb+srv://diwasstha:Diwas123@diwas.wpy9ef7.mongodb.net/")
+  .then(() => console.log("Dastbase Connected"))
+  .catch((error) => console.log(error));
+
+const app = express();
+const PORT = process.env.PORT;
+
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    allowedHeaders: [
+      "Content-Type",
+      "Authorization",
+      "Cache-Control",
+      "Expires",
+      "Pragma",
+    ],
+    credentials: true,
+  })
+);
+
+app.use(cookierParser());
+app.use(express.json());
+app.use("/api/auth", authRouter);
+
+app.listen(PORT, () => console.log("Server is now running"));
