@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router";
+import { Route, Routes } from "react-router-dom";
 import UserLayout from "./components/user/layout";
 import Home from "./pages/user/Home";
 import Portfolio from "./pages/user/Portfolio";
@@ -12,10 +12,22 @@ import NotFound from "./pages/not-found";
 import CheckAuth from "./components/common/checkAuth";
 import AdminContact from "./pages/admin/contact";
 import UnauthPage from "./pages/unauth-page";
+import { useDispatch, useSelector } from "react-redux";
+import { useEffect } from "react";
+import { checkAuth } from "./store/auth-slice";
+import Loading from "./components/loading";
+import AdminPortfolioImage from "./pages/admin/images";
+import AdminUser from "./pages/admin/user";
 
 const App = () => {
-  const isAuthenticated = false;
-  const user = null
+  const {isAuthenticated, user, isLoading} = useSelector((state) => state.auth)
+  const dispatch = useDispatch()
+
+  useEffect(() => {
+    dispatch(checkAuth())
+  },[dispatch])
+
+  if(isLoading) return <Loading/>
   return (
     <div>
       <Routes>
@@ -35,8 +47,9 @@ const App = () => {
           <AdminLayout />
         </CheckAuth>}>
           <Route path="portfolio" element={<AdminPortfolio />} />
-          <Route path="images" element={<AdminImages />} />
-          <Route path="images" element={<AdminContact />} />
+          <Route path="portfolio/:id" element={<AdminPortfolioImage />} />
+          <Route path="contact" element={<AdminContact />} />
+          <Route path="user" element={<AdminUser />} />
         </Route>
         <Route path="*" element={<NotFound/>}/>
         <Route path="/unauth-page" element={<UnauthPage/>}/>

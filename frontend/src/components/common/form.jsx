@@ -89,7 +89,7 @@ const CommonForm = ({
           </div>
         ))}
       </div>
-      <Button className="mt-10 w-full bg-custom-green cursor-pointer hover:bg-custom-green hover:scale-110" type="submit">
+      <Button className="mt-10 w-full bg-custom-green hover:bg-custom-green-hover cursor-pointer hover:scale-110" type="submit">
         {buttonText || "Submit"}
       </Button>
     </form>
