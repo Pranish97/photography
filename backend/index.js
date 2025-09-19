@@ -3,14 +3,16 @@ const mongoose = require("mongoose");
 const cookierParser = require("cookie-parser");
 const cors = require("cors");
 const authRouter = require("./routes/auth/authRoutes");
+const dotenv = require("dotenv");
+dotenv.config();
 
 mongoose
-  .connect("mongodb+srv://diwasstha:Diwas123@diwas.wpy9ef7.mongodb.net/")
+  .connect(process.env.MONGO_URI)
   .then(() => console.log("Dastbase Connected"))
   .catch((error) => console.log(error));
 
 const app = express();
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 5000;
 
 app.use(
   cors({

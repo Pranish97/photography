@@ -1,9 +1,9 @@
 import React from 'react'
 
-const AdminImages = () => {
+const AdminPortfolioImage = () => {
   return (
     <div>images</div>
   )
 }
 
-export default AdminImages
+export default AdminPortfolioImage
