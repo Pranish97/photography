@@ -3,6 +3,7 @@ const mongoose = require("mongoose");
 const cookierParser = require("cookie-parser");
 const cors = require("cors");
 const authRouter = require("./routes/auth/authRoutes");
+const adminRouter = require("./routes/admin/portfolioRoutes");
 const dotenv = require("dotenv");
 dotenv.config();
 
@@ -32,5 +33,6 @@ app.use(
 app.use(cookierParser());
 app.use(express.json());
 app.use("/api/auth", authRouter);
+app.use("/api/admin/portfolio", adminRouter);
 
 app.listen(PORT, () => console.log("Server is now running"));
