@@ -14,3 +14,22 @@ export const loginFormControls = [
     type: "password",
   },
 ];
+
+export const addPortfolioFormElements = [
+  {
+    id: "title",
+    label: "Title",
+    name: "title",
+    type: "text",
+    placeholder: "Enter portfolio title",
+    required: true,
+  },
+  {
+    id: "date",
+    label: "Date",
+    name: "date",
+    type: "date",
+    placeholder: "Select date",
+    required: true,
+  },
+];

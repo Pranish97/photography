@@ -2,12 +2,17 @@ import { AlignJustify, LogOut } from "lucide-react";
 import { Button } from "../ui/button";
 import { useDispatch } from "react-redux";
 import { toast } from "react-toastify";
+import { logout } from "../../store/auth-slice";
 
 function AdminHeader({ setOpen }) {
   const dispatch = useDispatch();
 
   function handleLogout() {
-    
+    dispatch(logout()).then((data) => {
+      if(data?.payload?.success){
+        toast.success(data.payload.message)
+      }
+    });
   }
 
   return (

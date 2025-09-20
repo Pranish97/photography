@@ -1,14 +1,11 @@
 import { Fragment } from "react";
 import { NavLink, useNavigate } from "react-router";
 import {
-  ClipboardPenLine,
-  GalleryHorizontal,
-  LayoutDashboard,
-  UserCog,
   UserRound,
 } from "lucide-react";
 import {Sheet, SheetContent, SheetHeader, SheetTitle} from "../ui/sheet"
 import { FaBriefcase, FaPhoneAlt } from "react-icons/fa";
+import { MdAdminPanelSettings } from "react-icons/md";
 
 const adminSideBarMenu = [
   {
@@ -64,7 +61,7 @@ function AdminSideBar({open, setOpen}) {
                 <div className="flex flex-col h-full">
                     <SheetHeader className="border-b">
                         <SheetTitle onClick={() => navigate("/admin/dashboard")}>
-                            <h1>Hello</h1>
+                            <h1 className="flex gap-3 text-2xl  items-center"><MdAdminPanelSettings/>Admin Panel</h1>
                         </SheetTitle>
                     </SheetHeader>
                     <MenuItems/>
@@ -76,7 +73,7 @@ function AdminSideBar({open, setOpen}) {
           onClick={() => navigate("/admin/dashboard")}
           className="flex cursor-pointer items-center gap-2 font-bold text-2xl"
         >
-          <LayoutDashboard/> Dashboard
+          <MdAdminPanelSettings /> Admin Panel
         </div>
         <MenuItems setOpen={setOpen} />
       </aside>
