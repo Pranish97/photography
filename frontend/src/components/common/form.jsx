@@ -9,6 +9,7 @@ const CommonForm = ({
   setFormData,
   buttonText,
   onSubmit,
+  isDisable
 }) => {
   function remderInputsByConponent(getControlItem) {
     let element = null;
@@ -89,7 +90,7 @@ const CommonForm = ({
           </div>
         ))}
       </div>
-      <Button className="mt-10 w-full bg-custom-green hover:bg-custom-green-hover cursor-pointer hover:scale-110" type="submit">
+      <Button disabled={isDisable} className="mt-10 w-full bg-custom-green hover:bg-custom-green-hover cursor-pointer" type="submit">
         {buttonText || "Submit"}
       </Button>
     </form>

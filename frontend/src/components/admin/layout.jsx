@@ -6,7 +6,7 @@ import { useState } from "react";
 function AdminLayout() {
     const [openSiderBar, setOpenSideBar]= useState(false)
     return(
-        <div className="flex min-h-screen w-full">
+        <div className="flex min-h-screen w-full font-montserrat">
             
             <AdminSideBar open={openSiderBar} setOpen={setOpenSideBar}/>
             <div className="flex  flex-1 flex-col">

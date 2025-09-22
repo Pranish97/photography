@@ -4,7 +4,6 @@ import { loginFormControls } from "../../config";
 import { useDispatch } from "react-redux";
 import { login } from "../../store/auth-slice";
 import { toast } from "react-toastify";
-import { useNavigate } from "react-router";
 
 const initialState = {
   email: "",
