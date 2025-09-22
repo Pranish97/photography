@@ -3,7 +3,7 @@ import axios from "axios";
 
 const initialState = {
   isLoading: false,
-  portfolio: [],
+  portfolioList: [],
 };
 
 export const addPortfolio = createAsyncThunk(
@@ -11,7 +11,12 @@ export const addPortfolio = createAsyncThunk(
   async (formData) => {
     const response = await axios.post(
       "http://localhost:5000/api/admin/portfolio/add",
-      formData
+      formData,
+      {
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }
     );
     return response.data;
   }
@@ -20,12 +25,39 @@ export const addPortfolio = createAsyncThunk(
 export const getAllPortfolio = createAsyncThunk(
   "/admin/getAllPortfolio",
   async () => {
-    const response = await axios.post(
+    const response = await axios.get(
       "http://localhost:5000/api/admin/portfolio/get"
     );
     return response.data;
   }
 );
+
+export const editPortfolio = createAsyncThunk(
+  "/admin/editPortfolio",
+  async ({ id, formData }) => {
+    const response = await axios.put(
+      `http://localhost:5000/api/admin/portfolio/update/${id}`,
+      formData,
+      {
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }
+    );
+    return response.data;
+  }
+);
+
+export const deletePortfolio = createAsyncThunk(
+  "/admin/deletePortfolio",
+  async (id) => {
+    const response = await axios.delete(
+      `http://localhost:5000/api/admin/portfolio/delete/${id}`
+    );
+    return response.data;
+  }
+);
+
 const AdminPortfolioSlice = createSlice({
   name: "adminPortfolio",
   initialState,
@@ -37,11 +69,11 @@ const AdminPortfolioSlice = createSlice({
       })
       .addCase(getAllPortfolio.fulfilled, (state, action) => {
         state.isLoading = false;
-        state.portfolio = action.payload.data;
+        state.portfolioList = action.payload.data;
       })
       .addCase(getAllPortfolio.rejected, (state) => {
         state.isLoading = false;
-        state.portfolio = [];
+        state.portfolioList = [];
       });
   },
 });

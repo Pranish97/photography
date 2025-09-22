@@ -9,7 +9,7 @@ dotenv.config();
 
 mongoose
   .connect(process.env.MONGO_URI)
-  .then(() => console.log("Dastbase Connected"))
+  .then(() => console.log("Database Connected"))
   .catch((error) => console.log(error));
 
 const app = express();

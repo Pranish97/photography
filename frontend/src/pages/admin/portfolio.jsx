@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from "react";
+import React, { Fragment, useEffect, useState } from "react";
 import { Button } from "../../components/ui/button";
 import { Plus } from "lucide-react";
 import {
@@ -10,11 +10,20 @@ import {
 import CommonForm from "../../components/common/form";
 import { addPortfolioFormElements } from "../../config";
 import ImageUpload from "../../components/admin/image-uploader";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  addPortfolio,
+  deletePortfolio,
+  editPortfolio,
+  getAllPortfolio,
+} from "../../store/admin-slice/portfolio-slice";
+import { toast } from "react-toastify";
+import AdminPortfolioTile from "../../components/admin/portfolioTile";
 
 const initialState = {
   portfolioImage: null,
   title: "",
-  data: "",
+  date: "",
 };
 
 const AdminPortfolio = () => {
@@ -22,9 +31,56 @@ const AdminPortfolio = () => {
   const [formData, setFormData] = useState(initialState);
   const [imageFile, setImageFile] = useState(null);
   const [uploadedImageUrl, setUploadedImageUrl] = useState("");
+  const [imageLoading, setImageLoading] = useState(false);
+  const [currentEditedId, setCurrentEditedId] = useState(null);
+  const dispatch = useDispatch();
+  const { portfolioList } = useSelector((state) => state.adminPortfolio);
 
-  function onSubmit() {}
+  function onSubmit(e) {
+    e.preventDefault();
+    if (currentEditedId !== null) {
+      dispatch(editPortfolio({id: currentEditedId, formData})).then((data) => {
+        if(data?.payload?.success){
+          toast.success(data.payload.message)
+          setFormData(initialState)
+          setOpenPortfolioSheet(false)
+          setCurrentEditedId(null)
+          dispatch(getAllPortfolio())
+        }
+      });
+    } else {
+      dispatch(
+        addPortfolio({
+          ...formData,
+          portfolioImage: uploadedImageUrl,
+        })
+      ).then((data) => {
+        if (data?.payload?.success) {
+          dispatch(getAllPortfolio());
+          setOpenPortfolioSheet(false);
+          setImageFile(null);
+          toast.success(data.payload.message);
+          setFormData(initialState);
+        }
+      });
+    }
+  }
 
+  function handleDelete(id) {
+    dispatch(deletePortfolio(id)).then((data) => {
+      if (data?.payload?.success) {
+        toast.success(data.payload.message);
+        dispatch(getAllPortfolio());
+      }
+    });
+  }
+  console.log(formData, "formdata");
+
+  useEffect(() => {
+    dispatch(getAllPortfolio());
+  }, [dispatch]);
+
+  console.log(portfolioList, "portfolioList");
   return (
     <Fragment>
       <div className="mb-5 w-full flex justify-end">
@@ -36,17 +92,33 @@ const AdminPortfolio = () => {
         </Button>
       </div>
 
-      <div className="grid gap-4 md:grid-col-3 lg:grid-col-4"></div>
+      <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-4">
+        {portfolioList && portfolioList.length > 0
+          ? portfolioList.map((portfolioItem) => (
+              <AdminPortfolioTile
+                setCurrentEditedId={setCurrentEditedId}
+                setOpenPortfolioSheet={setOpenPortfolioSheet}
+                setFormData={setFormData}
+                portfolio={portfolioItem}
+                handleDelete={handleDelete}
+              />
+            ))
+          : null}
+      </div>
 
       <Sheet
         open={openPortfolioSheet}
         onOpenChange={() => {
           setOpenPortfolioSheet(false);
+          setCurrentEditedId(null);
+          setFormData(initialState);
         }}
       >
         <SheetContent side="right" className="overflow-auto px-6">
           <SheetHeader>
-            <SheetTitle>Add New Portfoilo</SheetTitle>
+            <SheetTitle>
+              {currentEditedId !==null ? "Edit Portfoilo" : "Add Portfolio"}
+            </SheetTitle>
           </SheetHeader>
 
           <ImageUpload
@@ -54,6 +126,9 @@ const AdminPortfolio = () => {
             setFile={setImageFile}
             uploadedImageUrl={uploadedImageUrl}
             setUploadedImageUrl={setUploadedImageUrl}
+            setImageLoading={setImageLoading}
+            imageLoading={imageLoading}
+            isEditMode={currentEditedId !== null}
           />
 
           <div className="py-6">
@@ -61,8 +136,9 @@ const AdminPortfolio = () => {
               formContorls={addPortfolioFormElements}
               formData={formData}
               setFormData={setFormData}
-              buttonText={"Add Portfolio"}
+              buttonText={currentEditedId !== null ? "Edit Portfolio" : "Add Portfolio"}
               onSubmit={onSubmit}
+              isDisable={imageLoading}
             />
           </div>
         </SheetContent>
