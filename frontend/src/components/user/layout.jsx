@@ -7,7 +7,7 @@ const UserLayout = () => {
   return (
     <Fragment >
         <Navbar />
-        <div >
+        <div className="font-montserrat">
             <Outlet/>
         </div>
     </Fragment>
