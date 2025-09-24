@@ -54,7 +54,6 @@ const ImageUpload = ({
       setImageLoading(false);
     }
   }
-  console.log(isEditMode,"is")
 
   useEffect(() => {
     if (file !== null) uploadImageToCloudinary();

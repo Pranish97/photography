@@ -4,7 +4,9 @@ const cookierParser = require("cookie-parser");
 const cors = require("cors");
 const authRouter = require("./routes/auth/authRoutes");
 const adminPortfolioRouter = require("./routes/admin/portfolioRoutes");
+const adminPortfolioImageRouter = require("./routes/admin/portfolioImageRoutes");
 const userPortfolioRouter = require("./routes/user/portfolioRoutes");
+const userPortfolioImageRouter = require("./routes/user/portfolioImageRoutes");
 
 const dotenv = require("dotenv");
 dotenv.config();
@@ -36,7 +38,9 @@ app.use(cookierParser());
 app.use(express.json());
 app.use("/api/auth", authRouter);
 app.use("/api/admin/portfolio", adminPortfolioRouter);
+app.use("/api/admin/portfolioImage", adminPortfolioImageRouter);
 
 app.use("/api/user/portfolio", userPortfolioRouter);
+app.use("/api/user/portfolioImage", userPortfolioImageRouter);
 
 app.listen(PORT, () => console.log("Server is now running"));
