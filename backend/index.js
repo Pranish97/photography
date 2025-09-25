@@ -5,8 +5,11 @@ const cors = require("cors");
 const authRouter = require("./routes/auth/authRoutes");
 const adminPortfolioRouter = require("./routes/admin/portfolioRoutes");
 const adminPortfolioImageRouter = require("./routes/admin/portfolioImageRoutes");
+const adminContactRouter = require("./routes/admin/contactRoutes");
+
 const userPortfolioRouter = require("./routes/user/portfolioRoutes");
 const userPortfolioImageRouter = require("./routes/user/portfolioImageRoutes");
+const userContactRouter = require("./routes/user/contactRoutes");
 
 const dotenv = require("dotenv");
 dotenv.config();
@@ -39,8 +42,10 @@ app.use(express.json());
 app.use("/api/auth", authRouter);
 app.use("/api/admin/portfolio", adminPortfolioRouter);
 app.use("/api/admin/portfolioImage", adminPortfolioImageRouter);
+app.use("/api/admin/contact", adminContactRouter);
 
 app.use("/api/user/portfolio", userPortfolioRouter);
 app.use("/api/user/portfolioImage", userPortfolioImageRouter);
+app.use("/api/user/contact", userContactRouter);
 
 app.listen(PORT, () => console.log("Server is now running"));

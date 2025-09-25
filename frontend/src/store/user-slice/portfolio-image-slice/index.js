@@ -12,7 +12,6 @@ export const fetchPortfolioImage = createAsyncThunk(
     const response = await axios.get(
       `http://localhost:5000/api/user/portfolioImage/get/${id}`
     );
-    console.log(response.data, "data");
     return response.data;
   }
 );
