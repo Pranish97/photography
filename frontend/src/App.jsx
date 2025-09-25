@@ -19,6 +19,7 @@ import Loading from "./components/loading";
 import AdminPortfolioImage from "./pages/admin/images";
 import AdminUser from "./pages/admin/user";
 import PortfolioImages from "./pages/user/PortfolioImages";
+import Contact from "./pages/user/Contact";
 
 const App = () => {
   const {isAuthenticated, user, isLoading} = useSelector((state) => state.auth)
@@ -37,6 +38,7 @@ const App = () => {
           <Route path="portfolio" element={<Portfolio />} />
           <Route path="portfolio/:id" element={<PortfolioImages />} />
           <Route path="about" element={<About />} />
+          <Route path="contact" element={<Contact />} />
         </Route>
 
         <Route path="/auth" element={<CheckAuth isAuthenticated={isAuthenticated} user={user}>
