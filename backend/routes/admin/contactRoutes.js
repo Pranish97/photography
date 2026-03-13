@@ -1,12 +1,14 @@
-const express = require("express");
-const {
+import express from "express";
+import {
   getAllContact,
   deleteContact,
-} = require("../../controllers/admin/contactController");
+} from "../../controllers/admin/contactController.js";
+import { verifyToken } from "../../middleware/authMiddleware.js";
 
 const router = express.Router();
 
-router.get("/get", getAllContact);
-router.delete("/delete/:id", deleteContact);
+// Only Admins can access these routes
+router.get("/get", verifyToken(["Admin"]), getAllContact);
+router.delete("/delete/:id", verifyToken(["Admin"]), deleteContact);
 
-module.exports = router;
+export default router;

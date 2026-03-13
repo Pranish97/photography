@@ -1,21 +1,26 @@
-const cloudinary = require("cloudinary").v2;
-const multer = require("multer");
+import { v2 as cloudinary } from "cloudinary";
+import multer from "multer";
+import dotenv from "dotenv";
 
+dotenv.config();
+
+// Cloudinary configuration
 cloudinary.config({
-  cloud_name: "dox48pari",
-  api_key: "414593555332658",
-  api_secret: "bikwiiLGuJBS55LDfxWw6T01bBg",
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
-const storage = new multer.memoryStorage();
+// Multer in-memory storage
+const storage = multer.memoryStorage();
 
-async function imageUploadUtil(file) {
+// Utility function to upload image to Cloudinary
+export const imageUploadUtil = async (file) => {
   const result = await cloudinary.uploader.upload(file, {
     resource_type: "auto",
   });
   return result;
-}
+};
 
-const upload = multer({ storage });
-
-module.exports = { upload, imageUploadUtil };
+// Multer middleware for file uploads
+export const upload = multer({ storage });

@@ -1,9 +1,8 @@
-const portfolioModel = require("../../models/portfolioModel");
+import { getAllPortfoliosModel } from "../../models/portfolioModel.js";
 
-const fetchAllPortfolio = async (req, res) => {
+export const fetchAllPortfolio = async (req, res) => {
   try {
-    const portfolios = await portfolioModel.find({}).sort({ createdAt: -1 });
-
+    const portfolios = await getAllPortfoliosModel();
     res.status(200).json({
       success: true,
       data: portfolios,
@@ -12,11 +11,9 @@ const fetchAllPortfolio = async (req, res) => {
     });
   } catch (error) {
     res.status(400).json({
-      message: error.message || error,
       success: false,
+      message: error.message || error,
       error: true,
     });
   }
 };
-
-module.exports = { fetchAllPortfolio };

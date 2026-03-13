@@ -1,19 +1,22 @@
-const express = require("express");
-const {
-  addPortfolio,
+import express from "express";
+import {
   getAllPortfolio,
-  handleImageUpload,
+  addPortfolio,
   editPortfolio,
   deletePortfolio,
-} = require("../../controllers/admin/portfolioController");
-const { upload } = require("../../helpers/cloudinary");
+  handleImageUpload,
+} from "../../controllers/admin/portfolioController.js";
+import { verifyToken } from "../../middleware/authMiddleware.js";
 
 const router = express.Router();
 
-router.post("/add", addPortfolio);
-router.get("/get", getAllPortfolio);
-router.put("/update/:id", editPortfolio);
-router.delete("/delete/:id", deletePortfolio);
-router.post("/upload-image", upload.single("my_file"), handleImageUpload);
+// Only Admin can access these
+router.get("/get", verifyToken(["Admin"]), getAllPortfolio);
+router.post("/add", verifyToken(["Admin"]), addPortfolio);
+router.put("/edit/:id", verifyToken(["Admin"]), editPortfolio);
+router.delete("/delete/:id", verifyToken(["Admin"]), deletePortfolio);
 
-module.exports = router;
+// Image upload route
+router.post("/upload", verifyToken(["Admin"]), handleImageUpload);
+
+export default router;

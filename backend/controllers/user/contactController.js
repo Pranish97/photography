@@ -1,29 +1,27 @@
-const contactModel = require("../../models/contactModel");
+import { addContactModel } from "../../models/contactModel.js";
 
-const addContact = async (req, res) => {
+export const addContact = async (req, res) => {
   try {
-    const { name, email, message } = req.body;
+    const { name, email, message, phone_number } = req.body;
 
-    const addNewContact = new contactModel({
+    const newContact = await addContactModel(
       name,
       email,
       message,
-    });
-
-    await addNewContact.save();
+      phone_number,
+    );
 
     res.status(200).json({
-      message: "Message send successfully",
       success: true,
-      data: addNewContact,
+      message: "Message sent successfully",
+      data: newContact,
+      error: false,
     });
   } catch (error) {
     res.status(400).json({
-      message: error.message || error,
       success: false,
+      message: error.message || error,
       error: true,
     });
   }
 };
-
-module.exports = { addContact };

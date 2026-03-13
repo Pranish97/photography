@@ -1,12 +1,16 @@
-const portfolioImageModel = require("../../models/portfolioImageModel");
-const portfolioModel = require("../../models/portfolioModel");
+import {
+  addPortfolioImageModel,
+  deletePortfolioImageModel,
+  getPortfolioImagesModel,
+} from "../../models/portfolioImageModel.js";
+import { getPortfolioByIdModel } from "../../models/portfolioModel.js";
 
-const addPortfolioImage = async (req, res) => {
+export const addPortfolioImage = async (req, res) => {
   try {
     const { id } = req.params;
     const { imageUrl } = req.body;
 
-    const portfolio = await portfolioModel.findById(id);
+    const portfolio = await getPortfolioByIdModel(id);
     if (!portfolio) {
       return res.status(404).json({
         success: false,
@@ -21,10 +25,7 @@ const addPortfolioImage = async (req, res) => {
       });
     }
 
-    const newImage = await portfolioImageModel.create({
-      portfolio: id,
-      imageUrl,
-    });
+    const newImage = await addPortfolioImageModel(id, imageUrl);
 
     res.status(201).json({
       success: true,
@@ -40,11 +41,11 @@ const addPortfolioImage = async (req, res) => {
   }
 };
 
-const getPortfolioImages = async (req, res) => {
+export const getPortfolioImages = async (req, res) => {
   try {
     const { id } = req.params;
 
-    const portfolio = await portfolioModel.findById(id);
+    const portfolio = await getPortfolioByIdModel(id);
     if (!portfolio) {
       return res.status(404).json({
         success: false,
@@ -52,7 +53,7 @@ const getPortfolioImages = async (req, res) => {
       });
     }
 
-    const images = await portfolioImageModel.find({ portfolio: id });
+    const images = await getPortfolioImagesModel(id);
 
     res.status(200).json({
       success: true,
@@ -68,12 +69,12 @@ const getPortfolioImages = async (req, res) => {
   }
 };
 
-const deletePortfolioImage = async (req, res) => {
+export const deletePortfolioImage = async (req, res) => {
   try {
     const { id } = req.params;
 
-    const portfolioImage = await portfolioImageModel.findByIdAndDelete(id);
-    if (!portfolioImage) {
+    const result = await deletePortfolioImageModel(id);
+    if (result.affectedRows === 0) {
       return res.status(404).json({
         success: false,
         message: "Portfolio Image not found",
@@ -81,8 +82,8 @@ const deletePortfolioImage = async (req, res) => {
     }
 
     res.status(200).json({
-      message: "Image Deleted Successfully!",
       success: true,
+      message: "Image Deleted Successfully!",
       error: false,
     });
   } catch (error) {
@@ -92,10 +93,4 @@ const deletePortfolioImage = async (req, res) => {
       error: true,
     });
   }
-};
-
-module.exports = {
-  addPortfolioImage,
-  getPortfolioImages,
-  deletePortfolioImage,
 };
