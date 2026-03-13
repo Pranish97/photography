@@ -1,8 +1,11 @@
-const contactModel = require("../../models/contactModel");
+import {
+  deleteContactModel,
+  getAllContactsModel,
+} from "../../models/contactModel.js";
 
-const getAllContact = async (req, res) => {
+export const getAllContact = async (req, res) => {
   try {
-    const contacts = await contactModel.find().sort({ createdAt: -1 });
+    const contacts = await getAllContactsModel();
 
     res.status(200).json({
       message: "All Contact",
@@ -19,18 +22,19 @@ const getAllContact = async (req, res) => {
   }
 };
 
-const deleteContact = async (req, res) => {
+export const deleteContact = async (req, res) => {
   try {
     const { id } = req.params;
 
-    const contact = await contactModel.findByIdAndDelete(id);
+    const result = await deleteContactModel(id);
 
-    if (!contact)
+    if (result.affectedRows === 0) {
       return res.status(404).json({
         success: false,
         message: "Contact Details Not Found",
         error: true,
       });
+    }
 
     res.status(200).json({
       message: "Contact Deleted Successfully!",
@@ -45,5 +49,3 @@ const deleteContact = async (req, res) => {
     });
   }
 };
-
-module.exports = { getAllContact, deleteContact };

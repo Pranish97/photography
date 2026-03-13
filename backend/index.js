@@ -1,27 +1,26 @@
-const express = require("express");
-const mongoose = require("mongoose");
-const cookierParser = require("cookie-parser");
-const cors = require("cors");
-const authRouter = require("./routes/auth/authRoutes");
-const adminPortfolioRouter = require("./routes/admin/portfolioRoutes");
-const adminPortfolioImageRouter = require("./routes/admin/portfolioImageRoutes");
-const adminContactRouter = require("./routes/admin/contactRoutes");
+import express from "express";
+import cookieParser from "cookie-parser";
+import cors from "cors";
+import dotenv from "dotenv";
 
-const userPortfolioRouter = require("./routes/user/portfolioRoutes");
-const userPortfolioImageRouter = require("./routes/user/portfolioImageRoutes");
-const userContactRouter = require("./routes/user/contactRoutes");
+// Import routes
+import authRouter from "./routes/auth/authRoutes.js";
+import adminPortfolioRouter from "./routes/admin/portfolioRoutes.js";
+import adminPortfolioImageRouter from "./routes/admin/portfolioImageRoutes.js";
+import adminContactRouter from "./routes/admin/contactRoutes.js";
 
-const dotenv = require("dotenv");
+import userPortfolioRouter from "./routes/user/portfolioRoutes.js";
+import userPortfolioImageRouter from "./routes/user/portfolioImageRoutes.js";
+import userContactRouter from "./routes/user/contactRoutes.js";
+
+// Load environment variables
 dotenv.config();
 
-mongoose
-  .connect(process.env.MONGO_URI)
-  .then(() => console.log("Database Connected"))
-  .catch((error) => console.log(error));
-
+// Create Express app
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+// Middlewares
 app.use(
   cors({
     origin: "http://localhost:5173",
@@ -34,11 +33,13 @@ app.use(
       "Pragma",
     ],
     credentials: true,
-  })
+  }),
 );
 
-app.use(cookierParser());
+app.use(cookieParser());
 app.use(express.json());
+
+// Routes
 app.use("/api/auth", authRouter);
 app.use("/api/admin/portfolio", adminPortfolioRouter);
 app.use("/api/admin/portfolioImage", adminPortfolioImageRouter);
@@ -48,4 +49,5 @@ app.use("/api/user/portfolio", userPortfolioRouter);
 app.use("/api/user/portfolioImage", userPortfolioImageRouter);
 app.use("/api/user/contact", userContactRouter);
 
-app.listen(PORT, () => console.log("Server is now running"));
+// Start server
+app.listen(PORT, () => console.log(`Server is running on port ${PORT}`));

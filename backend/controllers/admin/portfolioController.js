@@ -1,116 +1,118 @@
-const { imageUploadUtil } = require("../../helpers/cloudinary");
-const portfolioModel = require("../../models/portfolioModel");
+import {
+  getAllPortfoliosModel,
+  addPortfolioModel,
+  getPortfolioByIdModel,
+  updatePortfolioModel,
+  deletePortfolioModel,
+} from "../../models/portfolioModel.js";
+import { imageUploadUtil } from "../../helpers/cloudinary.js";
 
-const addPortfolio = async (req, res) => {
+export const getAllPortfolio = async (req, res) => {
   try {
-    const { portfolioImage, title, date } = req.body;
-
-    const addNewPortfolio = new portfolioModel({
-      portfolioImage,
-      title,
-      date,
-    });
-
-    await addNewPortfolio.save();
-
-    res.status(200).json({
-      message: "Portfolio added successfully",
-      success: true,
-      data: addNewPortfolio,
-    });
-  } catch (error) {
-    res.status(400).json({
-      message: error.message || error,
-      success: false,
-      error: true,
-    });
-  }
-};
-
-const getAllPortfolio = async (req, res) => {
-  try {
-    const portfolios = await portfolioModel.find({}).sort({ createdAt: -1 });
-
+    const portfolios = await getAllPortfoliosModel();
     res.status(200).json({
       success: true,
+      message: "List of Portfolio",
       data: portfolios,
       error: false,
-      message: "List of Portfolio",
     });
   } catch (error) {
     res.status(400).json({
-      message: error.message || error,
       success: false,
+      message: error.message || error,
       error: true,
     });
   }
 };
 
-const editPortfolio = async (req, res) => {
+export const addPortfolio = async (req, res) => {
   try {
-    const { id } = req.params;
-
     const { portfolioImage, title, date } = req.body;
 
-    const findPortfolio = await portfolioModel.findById(id);
+    const newPortfolio = await addPortfolioModel(portfolioImage, title, date);
 
-    if (!findPortfolio)
-      return res.status(404).json({
-        success: false,
-        message: "Portfolio Not Found",
-        error: true,
-      });
-
-    findPortfolio.portfolioImage =
-      portfolioImage || portfolioModel.portfolioImage;
-    findPortfolio.title = title || portfolioModel.title;
-    findPortfolio.date = date || portfolioModel.date;
-
-    await findPortfolio.save();
-
-    return res.status(200).json({
+    res.status(200).json({
       success: true,
-      message: "Portfolio Updated Successfully!",
-      date: findPortfolio,
+      message: "Portfolio added successfully",
+      data: newPortfolio,
       error: false,
     });
   } catch (error) {
     res.status(400).json({
-      message: error.message || error,
       success: false,
+      message: error.message || error,
       error: true,
     });
   }
 };
 
-const deletePortfolio = async (req, res) => {
+export const editPortfolio = async (req, res) => {
   try {
     const { id } = req.params;
+    const { portfolioImage, title, date } = req.body;
 
-    const portfolio = await portfolioModel.findByIdAndDelete(id);
-
-    if (!portfolio)
+    const existingPortfolio = await getPortfolioByIdModel(id);
+    if (!existingPortfolio) {
       return res.status(404).json({
         success: false,
         message: "Portfolio Not Found",
         error: true,
       });
+    }
+
+    await updatePortfolioModel(
+      id,
+      portfolioImage || existingPortfolio.portfolio_image,
+      title || existingPortfolio.title,
+      date || existingPortfolio.date,
+    );
+
+    const updatedPortfolio = await getPortfolioByIdModel(id);
 
     res.status(200).json({
       success: true,
-      message: "Product Deleted Successfully!",
-      eror: false,
+      message: "Portfolio Updated Successfully!",
+      data: updatedPortfolio,
+      error: false,
     });
   } catch (error) {
     res.status(400).json({
-      message: error.message || error,
       success: false,
+      message: error.message || error,
       error: true,
     });
   }
 };
 
-const handleImageUpload = async (req, res) => {
+export const deletePortfolio = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const result = await deletePortfolioModel(id);
+    if (result.affectedRows === 0) {
+      return res.status(404).json({
+        success: false,
+        message: "Portfolio Not Found",
+        error: true,
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "Portfolio Deleted Successfully!",
+      error: false,
+    });
+  } catch (error) {
+    res.status(400).json({
+      success: false,
+      message: error.message || error,
+      error: true,
+    });
+  }
+};
+
+// Handle image upload (Cloudinary)
+export const handleImageUpload = async (req, res) => {
   try {
     const b64 = Buffer.from(req.file.buffer).toString("base64");
     const url = "data:" + req.file.mimetype + ";base64," + b64;
@@ -122,17 +124,9 @@ const handleImageUpload = async (req, res) => {
     });
   } catch (error) {
     res.status(400).json({
-      message: error.message || error,
       success: false,
+      message: error.message || error,
       error: true,
     });
   }
-};
-
-module.exports = {
-  addPortfolio,
-  getAllPortfolio,
-  editPortfolio,
-  deletePortfolio,
-  handleImageUpload,
 };
